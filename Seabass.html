@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FishLinked Charters – MA & RI Fishing</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:  #08182e;
+      --ocean: #0d4f82;
+      --gold:  #d9922b;
+      --sand:  #f7f3ee;
+      --white: #ffffff;
+      --text:  #1c2b3a;
+      --muted: #6b7f94;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 6%; height: 66px;
+      background: rgba(8, 24, 46, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    .logo { display: flex; align-items: center; text-decoration: none; }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-book {
+      background: var(--gold); color: var(--navy) !important;
+      padding: 8px 18px; border-radius: 6px; font-weight: 600 !important;
+    }
+    .nav-book:hover { background: #e8a43a !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background-image: url('https://static.wixstatic.com/media/8ca93c_da16842dddf34eeba362832e42d8eaf2~mv2.jpg');
+      background-size: cover; background-position: center;
+      display: flex; align-items: center;
+      padding: 100px 6% 80px;
+      position: relative; overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(100deg, rgba(8,24,46,0.88) 0%, rgba(8,24,46,0.55) 55%, rgba(8,24,46,0.25) 100%);
+    }
+
+    .hero-inner { position: relative; z-index: 1; max-width: 640px; }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(217,146,43,0.18); border: 1px solid rgba(217,146,43,0.4);
+      color: var(--gold); font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 100px; margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 4rem);
+      color: var(--white); line-height: 1.1; margin-bottom: 20px;
+    }
+    .hero h1 em { color: var(--gold); font-style: italic; }
+
+    .hero p { font-size: 1rem; color: rgba(255,255,255,0.7); line-height: 1.7; max-width: 480px; margin-bottom: 36px; }
+
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 13px 26px; border-radius: 8px;
+      font-weight: 600; font-size: 0.92rem;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+    .btn-gold { background: var(--gold); color: var(--navy); box-shadow: 0 4px 18px rgba(217,146,43,0.35); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(217,146,43,0.45); background: #e8a43a; }
+    .btn-ghost { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.35); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+    .hero-stats { display: flex; gap: 36px; margin-top: 52px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .hs { display: flex; flex-direction: column; }
+    .hs-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); }
+    .hs-lbl { font-size: 0.76rem; color: rgba(255,255,255,0.5); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 2px; }
+
+    /* ─── SHARED ─── */
+    .section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #1a8bb0; margin-bottom: 8px; }
+    h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.5rem); color: var(--navy); line-height: 1.15; }
+    .section-sub { font-size: 0.95rem; color: var(--muted); margin-top: 10px; max-width: 520px; }
+    .section-head { margin-bottom: 48px; }
+
+    /* ─── TRIPS ─── */
+    .trips { background: var(--sand); padding: 80px 6%; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+
+    .card {
+      background: var(--white); border-radius: 14px; overflow: hidden;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+
+    .card-top { height: 180px; position: relative; overflow: hidden; }
+    .card-top img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
+    .card:hover .card-top img { transform: scale(1.05); }
+
+    .card-pill {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--gold); color: var(--navy);
+      font-size: 0.68rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 100px;
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+
+    .card-body { padding: 22px; }
+    .card-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--navy); margin-bottom: 8px; }
+    .card-desc { font-size: 0.84rem; color: var(--muted); line-height: 1.65; margin-bottom: 18px; }
+    .card-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+    .meta { font-size: 0.78rem; color: var(--muted); }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid #eee; }
+    .price-lbl { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; }
+    .price-val { font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--ocean); font-weight: 700; }
+
+    .btn-sm {
+      background: var(--ocean); color: var(--white);
+      padding: 9px 18px; border-radius: 7px;
+      font-size: 0.84rem; font-weight: 600;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-sm:hover { background: #0e6aac; transform: translateY(-1px); }
+
+    /* ─── BOOK ─── */
+    .book-wrap { background: var(--navy); padding: 80px 6%; }
+
+    .book-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start;
+    }
+
+    .book-left h2 { color: var(--white); margin-bottom: 14px; }
+    .book-left p { font-size: 0.92rem; color: rgba(255,255,255,0.6); line-height: 1.75; margin-bottom: 32px; }
+
+    .perk-list { display: flex; flex-direction: column; gap: 12px; }
+    .perk { display: flex; align-items: flex-start; gap: 12px; color: rgba(255,255,255,0.75); font-size: 0.88rem; line-height: 1.5; }
+    .perk-check {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(217,146,43,0.2); border: 1px solid rgba(217,146,43,0.4);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 1px;
+      font-size: 0.7rem; font-weight: 700; color: var(--gold);
+    }
+
+    .form-card { background: var(--white); border-radius: 18px; padding: 36px; box-shadow: 0 16px 50px rgba(0,0,0,0.25); }
+    .form-card h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--navy); margin-bottom: 4px; }
+    .form-card .sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 26px; }
+
+    .fg { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+    .fg label { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+    .fg input, .fg select, .fg textarea {
+      padding: 10px 13px; border: 1.5px solid #dce3eb; border-radius: 8px;
+      font-size: 0.88rem; font-family: 'Inter', sans-serif;
+      color: var(--text); background: var(--white);
+      outline: none; appearance: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--ocean); box-shadow: 0 0 0 3px rgba(13,79,130,0.1); }
+    .fg select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath fill='%236b7f94' d='M5 6L0 0h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px;
+    }
+    .fg textarea { resize: vertical; min-height: 76px; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    .submit-btn {
+      width: 100%; margin-top: 6px; padding: 14px;
+      background: var(--gold); color: var(--navy);
+      font-weight: 700; font-size: 0.96rem; border: none; border-radius: 9px; cursor: pointer;
+      box-shadow: 0 4px 18px rgba(217,146,43,0.3); transition: background 0.15s, transform 0.15s;
+    }
+    .submit-btn:hover { background: #e8a43a; transform: translateY(-2px); }
+    .form-note { text-align: center; font-size: 0.76rem; color: var(--muted); margin-top: 12px; }
+
+    /* ─── CAPTAINS ─── */
+    .captains { background: var(--sand); padding: 90px 6%; }
+
+    .captains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+
+    .captain-card {
+      background: var(--white);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .captain-card:hover { transform: translateY(-4px); box-shadow: 0 10px 36px rgba(0,0,0,0.11); }
+
+    .captain-photo {
+      height: 280px;
+      overflow: hidden;
+      position: relative;
+    }
+    .captain-photo img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center top;
+      transition: transform 0.5s ease;
+      display: block;
+    }
+    .captain-card:hover .captain-photo img { transform: scale(1.04); }
+
+    .captain-role {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(8,24,46,0.9) 0%, transparent 100%);
+      padding: 36px 18px 14px;
+      color: rgba(255,255,255,0.65);
+      font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+
+    .captain-body { padding: 20px 22px 24px; }
+
+    .captain-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .captain-bio {
+      font-size: 0.84rem; color: var(--muted);
+      line-height: 1.75; margin-bottom: 16px;
+    }
+
+    .captain-creds { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cred {
+      font-size: 0.7rem; font-weight: 600; color: var(--ocean);
+      background: rgba(13,79,130,0.08);
+      padding: 3px 9px; border-radius: 100px;
+    }
+
+    /* ─── GALLERY ─── */
+    .gallery { background: var(--white); padding: 80px 6%; }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 10px;
+    }
+
+    .gal-item { overflow: hidden; border-radius: 10px; }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; display: block; }
+    .gal-item:hover img { transform: scale(1.06); }
+    .gal-item:first-child { grid-row: span 2; }
+
+    /* ─── REVIEWS ─── */
+    .reviews { background: var(--navy); padding: 90px 6%; }
+
+    .reviews-head {
+      max-width: 1100px; margin: 0 auto 52px;
+      display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 24px;
+    }
+    .reviews-head h2 { color: var(--white); }
+    .reviews-head .section-label { color: #63c5da; }
+
+    .g-badge {
+      display: flex; align-items: center; gap: 14px;
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 14px 22px;
+    }
+    .g-letter {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; font-weight: 700; color: #4285F4;
+      font-family: 'Playfair Display', serif;
+      flex-shrink: 0;
+    }
+    .g-score { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); font-weight: 700; line-height: 1; }
+    .g-stars { color: #fbbc04; font-size: 1rem; letter-spacing: 2px; }
+    .g-count { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    .reviews-grid {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+    }
+
+    .review-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 14px; padding: 26px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .review-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); }
+
+    .rc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .rc-stars { color: #fbbc04; font-size: 0.88rem; letter-spacing: 1px; }
+    .rc-platform { font-size: 0.72rem; color: rgba(255,255,255,0.35); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+    .rc-text { font-size: 0.9rem; color: rgba(255,255,255,0.8); line-height: 1.75; font-style: italic; margin-bottom: 20px; }
+
+    .rc-author { display: flex; align-items: center; gap: 12px; }
+    .rc-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.88rem; font-weight: 700; color: var(--white); flex-shrink: 0;
+    }
+    .rc-name { font-weight: 600; font-size: 0.86rem; color: var(--white); }
+    .rc-trip { font-size: 0.75rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+
+    .proof-strip {
+      max-width: 1100px; margin: 36px auto 0;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px;
+    }
+    .proof-item { height: 110px; overflow: hidden; border-radius: 10px; }
+    .proof-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; display: block; }
+    .proof-item:hover img { transform: scale(1.08); }
+
+    .reviews-cta { max-width: 1100px; margin: 32px auto 0; text-align: center; }
+    .reviews-cta a {
+      color: var(--gold); font-size: 0.88rem; font-weight: 600;
+      text-decoration: none; border-bottom: 1px solid rgba(217,146,43,0.4);
+      padding-bottom: 2px; transition: border-color 0.2s, color 0.2s;
+    }
+    .reviews-cta a:hover { color: #e8a43a; border-color: #e8a43a; }
+
+    /* ─── SPECIES ─── */
+    .species { background: var(--ocean); padding: 52px 6%; text-align: center; }
+    .species h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--white); margin-bottom: 22px; }
+    .chips { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .chip {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.85); font-size: 0.84rem; font-weight: 500;
+      padding: 8px 18px; border-radius: 100px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .chip:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.35); color: #fff; }
+
+    /* ─── FOOTER ─── */
+    footer { background: var(--navy); padding: 56px 6% 28px; }
+
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px;
+      padding-bottom: 40px; border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .footer-brand p { font-size: 0.84rem; color: rgba(255,255,255,0.45); margin: 14px 0 20px; max-width: 260px; line-height: 1.75; }
+
+    .footer-contact { display: flex; flex-direction: column; gap: 8px; }
+    .footer-contact a { color: rgba(255,255,255,0.6); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-contact a:hover { color: var(--gold); }
+    .footer-contact a.phone { color: var(--gold); font-weight: 600; font-size: 0.95rem; }
+
+    .social-row { display: flex; gap: 10px; margin-top: 16px; }
+    .social-btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: 8px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
+      color: rgba(255,255,255,0.6); text-decoration: none;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em;
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .social-btn:hover { background: rgba(255,255,255,0.14); color: var(--white); border-color: rgba(255,255,255,0.25); }
+
+    .footer-col h4 { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: var(--white); margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 0.84rem; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      max-width: 1100px; margin: 24px auto 0;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+
+    /* ─── STICKY ─── */
+    .sticky {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      z-index: 999; display: flex; align-items: center; gap: 14px;
+      background: rgba(8,24,46,0.96); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1); border-radius: 100px;
+      padding: 10px 14px 10px 22px; box-shadow: 0 6px 32px rgba(0,0,0,0.3);
+      white-space: nowrap; transition: opacity 0.3s;
+    }
+    .sticky span { font-size: 0.84rem; color: rgba(255,255,255,0.65); }
+    .sticky strong { color: var(--white); }
+    .sticky .btn-gold { padding: 9px 20px; font-size: 0.84rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1024px) {
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 960px) {
+      .reviews-grid { grid-template-columns: 1fr 1fr; }
+      .proof-strip { grid-template-columns: repeat(3, 1fr); }
+      .proof-item:nth-child(n+4) { display: none; }
+    }
+    @media (max-width: 860px) {
+      .book-inner { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+      .gal-item:first-child { grid-row: span 1; height: 180px; }
+      .gal-item { height: 180px; }
+    }
+    @media (max-width: 640px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+      .row2 { grid-template-columns: 1fr; }
+      .hero-stats { gap: 20px; }
+      .sticky { width: 92%; justify-content: space-between; }
+      .reviews-head { flex-direction: column; align-items: flex-start; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">
+    <img src="https://static.wixstatic.com/media/8ca93c_4a4ba4a4f4f54bfe9618775e8e0fd182~mv2.jpg/v1/fill/w_122,h_82,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/FishLinkedCharter_Logo_No_Background.jpg" alt="FishLinked Charters" style="height:38px; width:auto; object-fit:contain;" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#trips">Trips</a></li>
+    <li><a href="#captains">Our Captains</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#book" class="nav-book">Book Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <span class="hero-tag">Massachusetts &amp; Rhode Island</span>
+    <h1>Fish New England's <em>Best Waters</em></h1>
+    <p>Inshore and offshore charters guided by experienced, USCG-licensed captains — 20+ years of local knowledge. Tuna, Striped Bass, Shark, and more.</p>
+    <div class="hero-btns">
+      <a href="#book" class="btn btn-gold">Book a Trip</a>
+      <a href="#trips" class="btn btn-ghost">See Packages &rarr;</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hs"><span class="hs-num">20+</span><span class="hs-lbl">Years Exp.</span></div>
+      <div class="hs"><span class="hs-num">2</span><span class="hs-lbl">Boats</span></div>
+      <div class="hs"><span class="hs-num">10+</span><span class="hs-lbl">Species</span></div>
+      <div class="hs"><span class="hs-num">5&#9733;</span><span class="hs-lbl">Rated</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIPS -->
+<section class="trips" id="trips">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-head">
+      <div class="section-label">What We Offer</div>
+      <h2>Pick Your Adventure</h2>
+      <p class="section-sub">Every trip includes all tackle, bait, fishing licenses, and ice. Just show up ready to fish.</p>
+    </div>
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-top">
+          <img src="https://static.wixstatic.com/media/8ca93c_4f9a1ac389024902ad6ea4c2f8102dd1~mv2.jpg" alt="Half-Day Inshore Fishing" />
+          <span class="card-pill">Popular</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Half-Day Inshore</h3>
+          <p class="card-desc">Great for families and first-timers. Target Stripers, Bluefish, Flounder, and Fluke in the sheltered coastal waters.</p>
+          <div class="card-meta"><span class="meta">4 hrs &nbsp;&middot;&nbsp; Up to 6 guests</span></div>
+          <div class="card-footer">
+            <div><div class="price-lbl">From</div><div class="price-val">$550</div></div>
+            <a href="#book" class="btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <img src="https://static.wixstatic.com/media/8ca93c_fce45d9c6f9944de9e96f599bfcdc555~mv2.jpg" alt="Full-Day Inshore Fishing" />
+          <span class="card-pill">Best Value</span>
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Full-Day Inshore</h3>
+          <p class="card-desc">A full day of coastal action targeting Tautog, Black Sea Bass, Porgies, Weakfish, and more.</p>
+          <div class="card-meta"><span class="meta">8 hrs &nbsp;&middot;&nbsp; Up to 6 guests</span></div>
+          <div class="card-footer">
+            <div><div class="price-lbl">From</div><div class="price-val">$950</div></div>
+            <a href="#book" class="btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <img src="https://static.wixstatic.com/media/8ca93c_376ddc32db7b4c61bb4bf3d381e6a16e~mv2.jpg" alt="Offshore Shark Fishing" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Offshore Bluewater</h3>
+          <p class="card-desc">Push offshore for Bluefin Tuna and Mako Shark aboard the 32&rsquo; Rampage Express.</p>
+          <div class="card-meta"><span class="meta">10&ndash;14 hrs &nbsp;&middot;&nbsp; Up to 6 guests</span></div>
+          <div class="card-footer">
+            <div><div class="price-lbl">From</div><div class="price-val">$1,650</div></div>
+            <a href="#book" class="btn-sm">Book Now</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <img src="https://static.wixstatic.com/media/8ca93c_44c81f2f58fc4a949b6fb6e0d24bc139~mv2.png" alt="Private Charter" />
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">Private Charter</h3>
+          <p class="card-desc">Custom duration, date, and species. Ideal for groups, birthdays, and corporate outings.</p>
+          <div class="card-meta"><span class="meta">Flexible &nbsp;&middot;&nbsp; Groups welcome</span></div>
+          <div class="card-footer">
+            <div><div class="price-lbl">Starting at</div><div class="price-val">Custom</div></div>
+            <a href="#book" class="btn-sm">Inquire</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section class="book-wrap" id="book">
+  <div class="book-inner">
+    <div class="book-left">
+      <div class="section-label" style="color:#63c5da;">Reserve Your Spot</div>
+      <h2 style="color:var(--white); margin-bottom:14px;">Ready to Hit the Water?</h2>
+      <p>Fill out the form and we&rsquo;ll confirm within 24 hours. A deposit holds your date.</p>
+      <div class="perk-list">
+        <div class="perk"><div class="perk-check">&#10003;</div> All rods, reels, tackle &amp; bait included</div>
+        <div class="perk"><div class="perk-check">&#10003;</div> Fishing licenses covered for all guests</div>
+        <div class="perk"><div class="perk-check">&#10003;</div> Ice &amp; coolers on board &mdash; keep your catch</div>
+        <div class="perk"><div class="perk-check">&#10003;</div> USCG Licensed &amp; fully insured</div>
+        <div class="perk"><div class="perk-check">&#10003;</div> IGFA World Record Black Sea Bass caught in 2023</div>
+      </div>
+    </div>
+    <div class="form-card">
+      <h3>Book Your Charter</h3>
+      <p class="sub">No payment collected here &mdash; we&rsquo;ll reach out to confirm and arrange your deposit.</p>
+      <form>
+        <div class="row2">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="John" /></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Doe" /></div>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Email</label><input type="email" placeholder="john@email.com" /></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="(508) 555-0100" /></div>
+        </div>
+        <div class="fg">
+          <label>Trip Type</label>
+          <select>
+            <option value="">-- Select a trip --</option>
+            <option>Half-Day Inshore &mdash; $550</option>
+            <option>Full-Day Inshore &mdash; $950</option>
+            <option>Offshore Bluewater &mdash; $1,650</option>
+            <option>Private / Custom Charter</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="fg"><label>Preferred Date</label><input type="date" /></div>
+          <div class="fg">
+            <label>Guests</label>
+            <select>
+              <option>1 guest</option><option>2 guests</option><option>3 guests</option>
+              <option>4 guests</option><option>5 guests</option><option>6 guests</option>
+            </select>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Notes (optional)</label>
+          <textarea placeholder="Target species, experience level, special requests..."></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Request Booking</button>
+        <p class="form-note">Secure &mdash; no payment collected here</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- OUR CAPTAINS -->
+<section class="captains" id="captains">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-head">
+      <div class="section-label">The Team</div>
+      <h2>Our Captains</h2>
+      <p class="section-sub">Every captain on the FishLinked fleet is USCG licensed, locally knowledgeable, and genuinely invested in your time on the water.</p>
+    </div>
+
+    <div class="captains-grid">
+
+      <!-- Sebastian -->
+      <div class="captain-card">
+        <div class="captain-photo">
+          <img src="https://dlsmyzcs6vrg4.cloudfront.net/users/3bf6be9d-bf34-4066-9100-8c54125a94c4/profile/1743001053797.jpg" alt="Captain Sebastian MacMillian" />
+          <div class="captain-role">Owner &amp; Lead Captain</div>
+        </div>
+        <div class="captain-body">
+          <h3 class="captain-name">Sebastian &ldquo;Sebas&rdquo; MacMillian</h3>
+          <p class="captain-bio">With more than two decades navigating the inshore and offshore waters of New England, Captain Sebas built FishLinked Charters from the ground up. A lifelong Massachusetts local, his knowledge of tides, structure, and seasonal runs is the kind that only comes from a lifetime on the water. In 2023 he guided a client to an IGFA World Record Black Sea Bass. Whether you&rsquo;re a first-timer or a tournament regular, Sebas sets the standard for every trip that leaves the dock.</p>
+          <div class="captain-creds">
+            <span class="cred">USCG Licensed</span>
+            <span class="cred">20+ Years</span>
+            <span class="cred">IGFA World Record</span>
+            <span class="cred">Wareham, MA</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seamus -->
+      <div class="captain-card">
+        <div class="captain-photo">
+          <img src="https://static.wixstatic.com/media/8ca93c_0addf907f2b540b6a474a78f5429f323~mv2.png" alt="Captain Seamus Kneeland" />
+          <div class="captain-role">Captain</div>
+        </div>
+        <div class="captain-body">
+          <h3 class="captain-name">Captain Seamus Kneeland</h3>
+          <p class="captain-bio">Raised on the South Shore, Seamus has been fishing alongside his father since he could hold a rod. After multiple deployments with the United States Marine Corps &mdash; during which he kept fishing every coast he touched &mdash; he returned to New England and committed fully to his craft. He trained under experienced captains, volunteered with Veteran Angler Charters and Rifles to Rods, and earned his USCG Master&rsquo;s Near-Coastal license. Today he splits his time between serving as a Plymouth firefighter and putting clients on fish.</p>
+          <div class="captain-creds">
+            <span class="cred">USCG Master&rsquo;s License</span>
+            <span class="cred">USMC Veteran</span>
+            <span class="cred">South Shore Native</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Travis -->
+      <div class="captain-card">
+        <div class="captain-photo">
+          <img src="https://static.wixstatic.com/media/8ca93c_b793f3794efd4e7793cc7e5dae2c9b8b~mv2.png" alt="Captain Travis" />
+          <div class="captain-role">Co-Founder &amp; Captain</div>
+        </div>
+        <div class="captain-body">
+          <h3 class="captain-name">Captain Travis</h3>
+          <p class="captain-bio">A co-founder of both FishLinked Charters and FishLinked Angler Center, Travis brings a fisherman&rsquo;s instinct honed across two coasts. Growing up casting lines in New England and along the California coastline gave him an unusually broad technical understanding of species behavior across very different marine environments. His real strength is communication &mdash; he reads a client&rsquo;s skill level instantly and adjusts his approach to make every trip productive regardless of experience.</p>
+          <div class="captain-creds">
+            <span class="cred">Co-Founder</span>
+            <span class="cred">New England &amp; West Coast</span>
+            <span class="cred">Multi-Species</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alexander -->
+      <div class="captain-card">
+        <div class="captain-photo">
+          <img src="https://static.wixstatic.com/media/8ca93c_081a6c299b104ed2a7874f333e550f44~mv2.png" alt="Alexander, Lead Mate" />
+          <div class="captain-role">Lead Mate &amp; Co-Founder</div>
+        </div>
+        <div class="captain-body">
+          <h3 class="captain-name">Alexander</h3>
+          <p class="captain-bio">With 18+ years of hands-on fishing experience and a background in technology, Alexander occupies a unique role within FishLinked. He is simultaneously the angler helping clients master proven techniques at the rail and the person who built and manages every digital aspect of the business. As co-founder, his fingerprints are on the operation from the booking system to daily on-water logistics. Guests consistently credit him for the small details &mdash; knot choices, bait presentation, reading structure &mdash; that turn a good day into a great one.</p>
+          <div class="captain-creds">
+            <span class="cred">Co-Founder</span>
+            <span class="cred">18+ Years</span>
+            <span class="cred">Lead Mate</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div class="section-head">
+      <div class="section-label">On the Water</div>
+      <h2>Recent Catches</h2>
+    </div>
+    <div class="gallery-grid">
+      <div class="gal-item"><img src="https://static.wixstatic.com/media/8ca93c_08a41527d95a45238294b2e906b7bc43~mv2.jpg" alt="Catch" /></div>
+      <div class="gal-item"><img src="https://static.wixstatic.com/media/8ca93c_c4e87ccf57c84a5b96c953d79550c44b~mv2.jpg" alt="Catch" /></div>
+      <div class="gal-item"><img src="https://static.wixstatic.com/media/8ca93c_9fc31e733cc24c82872465f9c3116bbf~mv2.png" alt="Trip" /></div>
+      <div class="gal-item"><img src="https://static.wixstatic.com/media/8ca93c_dd354dddd1014fada730974e24dad97d~mv2.jpg" alt="Catch" /></div>
+      <div class="gal-item"><img src="https://static.wixstatic.com/media/8ca93c_9a49ce304e6b45ce92b4d11b090954e2~mv2.png" alt="Trip" /></div>
+      <div class="gal-item"><img src="https://static.wixstatic.com/media/8ca93c_9be6477ceb5843ab96aaac6b22de6212~mv2.png" alt="Catch" /></div>
+      <div class="gal-item"><img src="https://static.wixstatic.com/media/8ca93c_bc556cc26fe643398201bbea8bb10ca7~mv2.png" alt="Catch" /></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+
+  <div class="reviews-head">
+    <div>
+      <div class="section-label">What Guests Say</div>
+      <h2>Don&rsquo;t Take Our Word for It</h2>
+    </div>
+    <div class="g-badge">
+      <div class="g-letter">G</div>
+      <div>
+        <div class="g-score">5.0</div>
+        <div class="g-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <div class="g-count">Rated on Google Reviews</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reviews-grid">
+
+    <div class="review-card">
+      <div class="rc-top"><span class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rc-platform">Google</span></div>
+      <p class="rc-text">&ldquo;Captain Sebastian found fish when nobody else could. We limited out on stripers by 10am. The whole experience was top-notch &mdash; professional, fun, and genuinely memorable. Already rebooked for next summer.&rdquo;</p>
+      <div class="rc-author">
+        <div class="rc-avatar" style="background:#1a5fa8;">MR</div>
+        <div><div class="rc-name">Mike R.</div><div class="rc-trip">Full-Day Inshore &middot; August 2024</div></div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="rc-top"><span class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rc-platform">Google</span></div>
+      <p class="rc-text">&ldquo;Took the whole family out &mdash; my 8-year-old caught her first keeper and couldn&rsquo;t stop smiling. Sebastian was incredibly patient and made everyone feel comfortable. Went above and beyond.&rdquo;</p>
+      <div class="rc-author">
+        <div class="rc-avatar" style="background:#0a6b5a;">JL</div>
+        <div><div class="rc-name">Jennifer L.</div><div class="rc-trip">Half-Day Inshore &middot; July 2024</div></div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="rc-top"><span class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rc-platform">Google</span></div>
+      <p class="rc-text">&ldquo;The offshore trip was absolutely epic. Fought a 200lb Bluefin for two hours &mdash; I&rsquo;ll never forget it. You can tell this is a family passion, not just a business. The Rampage handled everything perfectly.&rdquo;</p>
+      <div class="rc-author">
+        <div class="rc-avatar" style="background:#6b3a2a;">DK</div>
+        <div><div class="rc-name">Dave K.</div><div class="rc-trip">Offshore Bluewater &middot; September 2024</div></div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="rc-top"><span class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rc-platform">Google</span></div>
+      <p class="rc-text">&ldquo;We&rsquo;ve been on a lot of charter boats. This is the only one we come back to every single year. Sebastian treats every group like they&rsquo;re the only ones that matter. A family business done right.&rdquo;</p>
+      <div class="rc-author">
+        <div class="rc-avatar" style="background:#1a3a5e;">TM</div>
+        <div><div class="rc-name">Tom M.</div><div class="rc-trip">Full-Day Inshore &middot; June 2024</div></div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="rc-top"><span class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rc-platform">Google</span></div>
+      <p class="rc-text">&ldquo;Booked a private charter for my dad&rsquo;s 60th birthday. Sebastian made it so special &mdash; he knew exactly where to go and kept the energy high all day. Dad caught a 40-inch striper. Best day ever.&rdquo;</p>
+      <div class="rc-author">
+        <div class="rc-avatar" style="background:#5a2a6b;">SR</div>
+        <div><div class="rc-name">Sarah R.</div><div class="rc-trip">Private Charter &middot; May 2024</div></div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="rc-top"><span class="rc-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rc-platform">Google</span></div>
+      <p class="rc-text">&ldquo;From the first message to pulling back into the dock, everything was seamless. The boat was spotless, gear was top quality, and the captain and mate clearly love what they do. 10 out of 10.&rdquo;</p>
+      <div class="rc-author">
+        <div class="rc-avatar" style="background:#2a5e1a;">CP</div>
+        <div><div class="rc-name">Chris P.</div><div class="rc-trip">Half-Day Inshore &middot; August 2023</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="proof-strip">
+    <div class="proof-item"><img src="https://static.wixstatic.com/media/8ca93c_bc556cc26fe643398201bbea8bb10ca7~mv2.png" alt="Catch" /></div>
+    <div class="proof-item"><img src="https://static.wixstatic.com/media/8ca93c_b793f3794efd4e7793cc7e5dae2c9b8b~mv2.png" alt="Catch" /></div>
+    <div class="proof-item"><img src="https://static.wixstatic.com/media/8ca93c_0addf907f2b540b6a474a78f5429f323~mv2.png" alt="Catch" /></div>
+    <div class="proof-item"><img src="https://static.wixstatic.com/media/8ca93c_9be6477ceb5843ab96aaac6b22de6212~mv2.png" alt="Catch" /></div>
+    <div class="proof-item"><img src="https://static.wixstatic.com/media/8ca93c_08a41527d95a45238294b2e906b7bc43~mv2.jpg" alt="Catch" /></div>
+  </div>
+
+  <div class="reviews-cta">
+    <a href="https://www.fishlinkedcharters.com" target="_blank">Read all reviews on Google &rarr;</a>
+  </div>
+
+</section>
+
+<!-- SPECIES -->
+<div class="species">
+  <h3>Species We Target</h3>
+  <div class="chips">
+    <span class="chip">Bluefin Tuna</span>
+    <span class="chip">Mako Shark</span>
+    <span class="chip">Striped Bass</span>
+    <span class="chip">Bluefish</span>
+    <span class="chip">Flounder &amp; Fluke</span>
+    <span class="chip">Black Sea Bass</span>
+    <span class="chip">Tautog</span>
+    <span class="chip">Porgies</span>
+    <span class="chip">Weakfish</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+
+    <div class="footer-brand">
+      <a class="logo" href="#">
+        <img src="https://static.wixstatic.com/media/8ca93c_4a4ba4a4f4f54bfe9618775e8e0fd182~mv2.jpg/v1/fill/w_122,h_82,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/FishLinkedCharter_Logo_No_Background.jpg" alt="FishLinked Charters" style="height:36px; width:auto; object-fit:contain;" />
+      </a>
+      <p>A family-owned fishing charter operating out of Wareham, MA. Inshore &amp; offshore trips across Massachusetts and Rhode Island.</p>
+      <div class="footer-contact">
+        <a class="phone" href="tel:+18177173474">(817) 717-3474</a>
+        <a href="mailto:info@fishlinkedcharters.com">info@fishlinkedcharters.com</a>
+        <a href="https://www.fishlinkedcharters.com" target="_blank">fishlinkedcharters.com</a>
+      </div>
+      <div class="social-row">
+        <a class="social-btn" href="https://www.instagram.com/fish_linked_charters/" target="_blank" rel="noopener" title="Instagram">IG</a>
+        <a class="social-btn" href="https://www.fishlinkedanglercenter.com" target="_blank" rel="noopener" title="FishLinked Angler Center">FL</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Trips</h4>
+      <ul>
+        <li><a href="#book">Half-Day Inshore</a></li>
+        <li><a href="#book">Full-Day Inshore</a></li>
+        <li><a href="#book">Offshore Bluewater</a></li>
+        <li><a href="#book">Private Charter</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>The Team</h4>
+      <ul>
+        <li><a href="#captains">Capt. Sebastian</a></li>
+        <li><a href="#captains">Capt. Seamus</a></li>
+        <li><a href="#captains">Travis</a></li>
+        <li><a href="#captains">Alexander</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>More</h4>
+      <ul>
+        <li><a href="#reviews">Guest Reviews</a></li>
+        <li><a href="#book">Book Online</a></li>
+        <li><a href="https://www.instagram.com/fish_linked_charters/" target="_blank">Instagram</a></li>
+        <li><a href="https://www.fishlinkedanglercenter.com" target="_blank">Angler Center</a></li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 FishLinked Charters &mdash; Wareham, MA &middot; USCG Licensed &amp; Insured</p>
+    <p>Built for a family business, by a friend.</p>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky" id="stickyBar">
+  <span>Spots available &mdash; <strong>book your trip today</strong></span>
+  <a href="#book" class="btn btn-gold">Book Now</a>
+</div>
+
+<script>
+  const bar = document.getElementById('stickyBar');
+  const bookEl = document.getElementById('book');
+  const obs = new IntersectionObserver(e => {
+    bar.style.opacity = e[0].isIntersecting ? '0' : '1';
+    bar.style.pointerEvents = e[0].isIntersecting ? 'none' : 'auto';
+  }, { threshold: 0.1 });
+  obs.observe(bookEl);
+</script>
+
+</body>
+</html>
